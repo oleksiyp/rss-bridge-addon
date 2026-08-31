@@ -18,9 +18,10 @@
 Или из CLI:
 
 ```sh
-ha addons repository add https://github.com/oleksiyp/rss-bridge-addon
-ha addons install <slug>_rss_bridge
-ha addons start <slug>_rss_bridge
+ha store add https://github.com/oleksiyp/rss-bridge-addon
+ha store reload
+ha apps install <slug>_rss_bridge   # slug смотреть в `ha store addons`
+ha apps start <slug>_rss_bridge
 ```
 
 ## Порт
@@ -76,17 +77,6 @@ http://<home-assistant>:1937/?action=display&bridge=Telegram&username=@durov&for
 
 Файлы подхватываются при старте add-on'а.
 
-## Обновление апстрима
-
-Тег официального образа закреплён в `rss-bridge/build.yaml`. Обновление:
-поменять тег, поднять `version` в `rss-bridge/config.yaml`, запушить в `main` —
-CI соберёт и опубликует новые образы, Home Assistant предложит обновление.
-
-## Лицензия
-
-Add-on — MIT. Сам RSS-Bridge распространяется по своей лицензии
-([Unlicense/MIT](https://github.com/RSS-Bridge/rss-bridge)).
-
 ## Настройка без UI (Supervisor API)
 
 ```sh
@@ -98,3 +88,14 @@ ha apps restart <slug>_rss_bridge
 ```
 
 Полезно, когда add-on настраивается скриптом или из SSH-сессии.
+
+## Обновление апстрима
+
+Тег официального образа закреплён в `rss-bridge/build.yaml`. Обновление:
+поменять тег, поднять `version` в `rss-bridge/config.yaml`, запушить в `main` —
+CI соберёт и опубликует новые образы, Home Assistant предложит обновление.
+
+## Лицензия
+
+Add-on — MIT. Сам RSS-Bridge распространяется по своей лицензии
+([Unlicense/MIT](https://github.com/RSS-Bridge/rss-bridge)).
