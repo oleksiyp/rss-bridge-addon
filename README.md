@@ -86,3 +86,15 @@ CI соберёт и опубликует новые образы, Home Assistan
 
 Add-on — MIT. Сам RSS-Bridge распространяется по своей лицензии
 ([Unlicense/MIT](https://github.com/RSS-Bridge/rss-bridge)).
+
+## Настройка без UI (Supervisor API)
+
+```sh
+curl -s -X POST -H "Authorization: Bearer $SUPERVISOR_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"options": {"enabled_bridges": ["Telegram", "Youtube"]}}' \
+  http://supervisor/addons/<slug>_rss_bridge/options
+ha apps restart <slug>_rss_bridge
+```
+
+Полезно, когда add-on настраивается скриптом или из SSH-сессии.

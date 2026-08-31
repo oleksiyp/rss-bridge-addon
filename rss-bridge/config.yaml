@@ -1,5 +1,5 @@
 name: RSS-Bridge
-version: "1.0.0"
+version: "1.0.1"
 slug: rss_bridge
 description: >-
   RSS-Bridge: генератор RSS/Atom-фидов для сайтов, которые их не отдают
@@ -42,15 +42,15 @@ schema:
   enabled_bridges:
     - str
   timezone: str?
-  http_timeout: int(1,120)
-  telegram_max_pages: int(1,100)
-  cache_type: list(file|sqlite|array|null)
-  error_output: list(feed|http|none)
-  auth_enable: bool
+  http_timeout: int(1,120)?
+  telegram_max_pages: int(1,100)?
+  cache_type: list(file|sqlite|array|null)?
+  error_output: list(feed|http|none)?
+  auth_enable: bool?
   auth_username: str?
   auth_password: password?
   auth_token: password?
   proxy_url: str?
   admin_email: str?
-  show_donations: bool
-  debug_mode: bool
+  show_donations: bool?
+  debug_mode: bool?
