@@ -1,0 +1,56 @@
+name: RSS-Bridge
+version: "1.0.0"
+slug: rss_bridge
+description: >-
+  RSS-Bridge: генератор RSS/Atom-фидов для сайтов, которые их не отдают
+  (Telegram-каналы, YouTube, Reddit и ещё сотни мостов)
+url: https://github.com/oleksiyp/rss-bridge-addon
+image: ghcr.io/oleksiyp/rss-bridge-addon-{arch}
+arch:
+  - aarch64
+  - amd64
+init: false
+boot: auto
+startup: services
+# Порт нарочно нетиповой: 1937 — год открытия моста Золотые Ворота.
+# Меняется в UI add-on'а; сервис живёт только в LAN, наружу не публиковать.
+ports:
+  80/tcp: 1937
+ports_description:
+  80/tcp: HTTP — веб-интерфейс и фиды (только LAN)
+webui: "http://[HOST]:[PORT:80]/"
+watchdog: "http://[HOST]:[PORT:80]/"
+map:
+  - addon_config:rw
+options:
+  enabled_bridges:
+    - Telegram
+  timezone: ""
+  http_timeout: 15
+  telegram_max_pages: 1
+  cache_type: file
+  error_output: feed
+  auth_enable: false
+  auth_username: ""
+  auth_password: ""
+  auth_token: ""
+  proxy_url: ""
+  admin_email: ""
+  show_donations: false
+  debug_mode: false
+schema:
+  enabled_bridges:
+    - str
+  timezone: str?
+  http_timeout: int(1,120)
+  telegram_max_pages: int(1,100)
+  cache_type: list(file|sqlite|array|null)
+  error_output: list(feed|http|none)
+  auth_enable: bool
+  auth_username: str?
+  auth_password: password?
+  auth_token: password?
+  proxy_url: str?
+  admin_email: str?
+  show_donations: bool
+  debug_mode: bool

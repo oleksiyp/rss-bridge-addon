@@ -1,0 +1,9 @@
+# Базой служит официальный multi-arch образ RSS-Bridge с закреплённым тегом.
+# Обновление апстрима = смена тега здесь + bump version в config.yaml.
+build_from:
+  aarch64: ghcr.io/rss-bridge/rss-bridge:2025-08-05
+  amd64: ghcr.io/rss-bridge/rss-bridge:2025-08-05
+labels:
+  org.opencontainers.image.title: RSS-Bridge add-on
+  org.opencontainers.image.source: https://github.com/oleksiyp/rss-bridge-addon
+  org.opencontainers.image.licenses: MIT

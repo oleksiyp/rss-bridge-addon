@@ -1,0 +1,54 @@
+name: Build add-on
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "rss-bridge/**"
+      - ".github/workflows/build.yaml"
+  pull_request:
+    paths:
+      - "rss-bridge/**"
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build ${{ matrix.arch }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [aarch64, amd64]
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Read add-on metadata
+        id: info
+        run: |
+          version=$(sed -n 's/^version:[[:space:]]*"\{0,1\}\([^"]*\)"\{0,1\}$/\1/p' rss-bridge/config.yaml)
+          image=$(sed -n 's/^image:[[:space:]]*//p' rss-bridge/config.yaml)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "image=$image" >> "$GITHUB_OUTPUT"
+          echo "Add-on $version → $image"
+
+      # На PR только собираем (--test), в main — публикуем в ghcr
+      - name: Log in to ghcr.io
+        if: github.event_name != 'pull_request'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and publish
+        uses: home-assistant/builder@2026.06.0
+        with:
+          args: |
+            --${{ matrix.arch }} \
+            --target /data/rss-bridge \
+            --image "${{ steps.info.outputs.image }}" \
+            --addon \
+            ${{ github.event_name == 'pull_request' && '--test' || '' }}
