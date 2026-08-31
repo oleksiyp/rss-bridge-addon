@@ -30,9 +30,12 @@ jobs:
         run: |
           version=$(sed -n 's/^version:[[:space:]]*"\{0,1\}\([^"]*\)"\{0,1\}$/\1/p' rss-bridge/config.yaml)
           image=$(sed -n 's/^image:[[:space:]]*//p' rss-bridge/config.yaml)
+          registry="${image%/*}"          # ghcr.io/oleksiyp
+          name="${image##*/}"             # rss-bridge-addon-{arch}
           echo "version=$version" >> "$GITHUB_OUTPUT"
-          echo "image=$image" >> "$GITHUB_OUTPUT"
-          echo "Add-on $version → $image"
+          echo "registry=$registry" >> "$GITHUB_OUTPUT"
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          echo "Add-on $version → $registry/$name"
 
       # На PR только собираем (--test), в main — публикуем в ghcr
       - name: Log in to ghcr.io
@@ -47,9 +50,11 @@ jobs:
         # последний тег, под который опубликован builder-образ
         uses: home-assistant/builder@2026.02.1
         with:
+          # --image принимает имя БЕЗ реестра: префикс подставляет --docker-hub
           args: |
             --${{ matrix.arch }} \
             --target /data/rss-bridge \
-            --image "${{ steps.info.outputs.image }}" \
+            --image "${{ steps.info.outputs.name }}" \
+            --docker-hub "${{ steps.info.outputs.registry }}" \
             --addon \
             ${{ github.event_name == 'pull_request' && '--test' || '' }}
